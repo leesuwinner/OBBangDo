@@ -1,0 +1,79 @@
+:root {
+  --shop-content-width: 1280px;
+  --shop-side-space: clamp(16px, 3vw, 24px);
+}
+
+.shop-header > :is(.shop-utility, .shop-masthead, .shop-categories),
+.shop-footer > :is(.footer-columns, .footer-notice),
+.obd-part-d.obd-order-page {
+  width: calc(100% - var(--shop-side-space) * 2);
+  max-width: var(--shop-content-width);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.shop-banner {
+  padding-block: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.shop-header .shop-utility {
+  padding-block: 8px;
+  gap: 6px 18px;
+  font-size: 13px;
+}
+
+.shop-header .shop-masthead { padding-block: 12px; gap: 10px 16px; }
+.shop-masthead .wordmark { font-size: clamp(25px, 3vw, 32px); }
+.shop-masthead .shop-timer { font-size: 13px; padding: 7px 12px; }
+.shop-masthead .shop-timer b { font-size: 19px; }
+.shop-masthead .shop-account { font-size: 12px; }
+
+.shop-header .shop-categories {
+  padding-block: 11px;
+  gap: 8px clamp(16px, 2.2vw, 32px);
+  font-size: 14px;
+}
+
+.obd-part-d { font-size: 15px; }
+.obd-part-d.obd-order-page { padding-block: 20px 44px; min-height: auto; }
+.obd-part-d .obd-breadcrumb { margin-bottom: 10px; }
+.obd-part-d .obd-title-line { gap: 6px 12px; padding-bottom: 8px; margin-bottom: 16px; }
+.obd-title-line h1 { font-size: clamp(25px, 2.2vw, 30px); }
+.obd-title-line :is(h1, h2) span { font-size: 11px; }
+.obd-detail-head h2, .obd-round-card h2, .obd-verify-section .obd-title-line h2 { font-size: 22px; }
+.obd-order-columns { gap: 24px; }
+.obd-order-row { padding: 12px 14px; }
+.obd-steps { margin-block: 16px; }
+.obd-status-note { padding: 12px 14px; margin-bottom: 16px; }
+.obd-qr-panel { grid-template-columns: 138px minmax(0, 1fr); gap: 16px; padding: 14px; margin-bottom: 16px; }
+.obd-qr-image { max-width: 138px; }
+.obd-detail-table > div { padding-block: 10px; }
+
+.shop-footer .footer-columns { padding-block: 30px; }
+.shop-footer > .footer-notice { margin-inline: auto; }
+
+.obd-admin-page { padding: 24px clamp(16px, 2.7vw, 34px) 44px; }
+.obd-admin-page .obd-preview-note { margin: -5px 0 10px !important; }
+.obd-round-list { gap: 12px; }
+.obd-round-card { min-height: 108px; padding: 14px 16px; }
+.obd-verify-section { margin-top: 22px; }
+.obd-verify-result { min-height: 140px; }
+
+@media (min-width: 821px) {
+  .admin-sidebar { font-size: 15px; }
+}
+
+@media (max-width: 420px) {
+  .obd-qr-panel { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; }
+}
+
+@media (max-width: 345px) {
+  .obd-qr-panel { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 서버 연결 안내 */
+.offline-note, .loading-note { margin: 0; padding: .7em var(--gutter); text-align: center; background: #fff3cd; color: #5c4400; font-weight: 650; }
+.loading-note { padding: 3rem var(--gutter); background: transparent; color: var(--muted); }
+.category-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }

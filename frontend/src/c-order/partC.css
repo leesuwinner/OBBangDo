@@ -1,0 +1,12 @@
+/* C파트 화면에만 적용되는 스타일. 공통 클래스는 styles/site.css (D 프로젝트와 같은 파일) 사용.
+   D처럼 접두어(obc-)를 붙여서 다른 파트 스타일과 부딪히지 않게 함 */
+
+/* 주문완료 상자: 가운데 정렬 상자 안에서 영수증 표와 버튼 정리 */
+.obc-done .facts { margin-block: 14px; text-align: start; }
+.obc-done .button-row { justify-content: center; }
+
+/* 관리자 주문 관리: 검색칸이 남은 폭을 채우게 */
+.order-toolbar .obc-search { flex: 1 1 220px; display: flex; }
+
+/* 관리자 주문 상세: 취소 사유 입력칸 */
+.button-row .obc-reason { flex: 1 1 260px; width: auto; }

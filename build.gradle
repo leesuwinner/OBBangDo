@@ -1,0 +1,70 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.Portfolio'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	compileOnly 'org.projectlombok:lombok'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testCompileOnly 'org.projectlombok:lombok'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	implementation 'org.springframework.security:spring-security-crypto'  // 비밀번호 암호화
+
+	// [C·D 합치기] D파트 QR코드 생성
+	implementation 'com.google.zxing:core:3.5.4'
+	implementation 'com.google.zxing:javase:3.5.4'
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// ===== React 빌드를 jar에 넣기 =====
+def npm = System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm'
+
+tasks.register('npmInstall', Exec) {
+	workingDir = file('frontend')
+	commandLine npm, 'ci'
+	inputs.file('frontend/package-lock.json')
+	outputs.dir('frontend/node_modules')
+}
+
+tasks.register('npmBuild', Exec) {
+	dependsOn 'npmInstall'
+	workingDir = file('frontend')
+	commandLine npm, 'run', 'build'
+	inputs.dir('frontend/src')
+	inputs.file('frontend/index.html')
+	inputs.file('frontend/vite.config.js')
+	inputs.files(fileTree('frontend') { include '.env*' })   // 토스 클라이언트 키가 바뀌면 다시 빌드
+	outputs.dir('frontend/dist')
+}
+
+tasks.named('bootJar') {
+	dependsOn 'npmBuild'
+	from('frontend/dist') { into 'BOOT-INF/classes/static' }
+}

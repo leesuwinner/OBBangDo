@@ -1,0 +1,512 @@
+/* D파트 화면에만 적용되는 스타일. 공통 Header/Footer/Sidebar는 팀 컴포넌트 사용. */
+.obd-part-d {
+  --obd-bg: #fbf8f2;
+  --obd-ink: #261a14;
+  --obd-rust: #af3b15;
+  --obd-navy: #1d2940;
+  --obd-green: #2d6745;
+  --obd-muted: #776655;
+  --obd-line: #e2dcca;
+  --obd-selection: #f1eddf;
+  box-sizing: border-box;
+  color: var(--obd-ink);
+  background: var(--obd-bg);
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: clamp(1rem, 1.1vw, 1.32rem);
+  line-height: 1.5;
+  width: 100%;
+  min-width: 0;
+}
+.obd-part-d *, .obd-part-d *::before, .obd-part-d *::after { box-sizing: border-box; }
+.obd-part-d h1, .obd-part-d h2, .obd-part-d h3, .obd-part-d p, .obd-part-d dl { margin: 0; }
+.obd-part-d h1, .obd-part-d h2, .obd-part-d h3 { color: var(--obd-ink); }
+.obd-part-d button, .obd-part-d input { font: inherit; }
+.obd-part-d button { cursor: pointer; }
+.obd-part-d button:disabled { cursor: not-allowed; opacity: .6; }
+.obd-part-d button:focus-visible, .obd-part-d input:focus-visible, .obd-part-d a:focus-visible { outline: 2px solid var(--obd-rust); outline-offset: 3px; }
+.obd-order-page { padding: clamp(2.5rem, 3.15vw, 3.8rem) var(--gutter) clamp(4rem, 5.5vw, 6.6rem); min-height: 620px; }
+.obd-admin-page { padding: clamp(2.5rem, 2.75vw, 3.5rem) clamp(2rem, 2.8vw, 3.5rem) clamp(4rem, 5vw, 6rem); min-height: 100%; }
+.obd-breadcrumb { font-size: .86em; color: var(--obd-muted); margin-bottom: 1.65em; }
+.obd-breadcrumb strong { color: var(--obd-ink); }
+.obd-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--obd-ink); padding-bottom: .85em; margin-bottom: 1.75em; }
+.obd-title-line h1, .obd-title-line h2 { font-family: 'Noto Serif KR', 'Batang', Georgia, serif; font-size: clamp(1.85rem, 2.7vw, 3.35rem); font-weight: 800; line-height: 1.28; }
+.obd-title-line h1 span, .obd-title-line h2 span { display: inline-block; font: 750 clamp(.7rem, .9vw, 1.08rem)/1.3 'Noto Sans KR', 'Malgun Gothic', sans-serif; letter-spacing: .13em; color: var(--obd-rust); margin-left: .65em; vertical-align: baseline; }
+.obd-title-line > p, .obd-detail-head > p { color: var(--obd-muted); font-size: .92em; }
+.obd-order-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 2.45vw, 3rem); align-items: start; }
+.obd-order-list { border-top: 2px solid var(--obd-ink); }
+.obd-order-row { display: block; background: transparent; border: 0; border-bottom: 1px solid var(--obd-line); width: 100%; color: inherit; text-align: left; padding: 1.35em 1.15em; }
+.obd-order-row.is-selected, .obd-order-row:hover { background: var(--obd-selection); }
+.obd-order-row-top, .obd-order-row-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.obd-order-row-top strong { font-size: 1.12em; }
+.obd-order-row-top span { font-size: .88em; color: var(--obd-muted); }
+.obd-order-product { margin: 5px 0 4px; }
+.obd-order-row-bottom strong { font-size: .91em; }
+.obd-status { display: inline-block; padding: .28em .85em; color: #fff; background: var(--obd-navy); font-size: .8em; font-weight: 700; line-height: 1.5; }
+.obd-status--WAITING_PICKUP { background: var(--obd-rust); }
+.obd-status--PICKED_UP { background: var(--obd-green); }
+.obd-status--CANCELED, .obd-status--NOT_PICKED_UP, .obd-status--PENDING_PAYMENT { background: #776655; }
+.obd-detail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid var(--obd-ink); padding-bottom: 10px; }
+.obd-detail-head h2, .obd-round-card h2 { font-family: Georgia, 'Noto Serif KR', Batang, serif; font-size: clamp(1.75rem, 2.15vw, 2.6rem); font-weight: 800; }
+.obd-steps { list-style: none; margin: 1.7em 0 1.55em; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.obd-steps li { color: #827765; font-size: .76em; overflow-wrap: anywhere; }
+.obd-step-bar { display: block; height: 4px; background: #ddd7c7; margin-bottom: 12px; }
+.obd-steps .done { color: var(--obd-ink); }
+.obd-steps .done .obd-step-bar { background: var(--obd-ink); }
+.obd-steps .current { color: var(--obd-ink); font-weight: 700; }
+.obd-steps .current .obd-step-bar { background: var(--obd-rust); }
+.obd-terminal { padding: 18px 0; }
+.obd-status-note { background: var(--obd-selection); padding: 1.25em 1.4em; margin-bottom: 1.65em; }
+.obd-qr-panel { display: grid; grid-template-columns: minmax(100px, 37%) minmax(0, 1fr); align-items: center; gap: 1.65em; padding: 1.65em; border: 1px solid var(--obd-ink); margin-bottom: 1.65em; }
+.obd-qr-image { width: 100%; aspect-ratio: 1; border: 1px solid var(--obd-line); background: #fffdf8; display: grid; place-items: center; padding: 8px; }
+.obd-qr-image img { display: block; width: 100%; height: auto; }
+.obd-demo-qr { display: grid; grid-template: repeat(21, 1fr) / repeat(21, 1fr); width: 100%; aspect-ratio: 1; }
+.obd-demo-qr span { background: var(--obd-ink); }
+.obd-qr-placeholder { width: 100%; height: 100%; display: grid; place-content: center; text-align: center; color: var(--obd-muted); font-size: 13px; border: 1px dashed #c4b9a1; }
+.obd-qr-copy h3 { font-size: 1.15em; margin-bottom: 4px; }
+.obd-qr-copy p { margin: 4px 0; }
+.obd-muted { color: var(--obd-muted); font-size: .88em; line-height: 1.65; }
+.obd-detail-table { border-top: 1px solid var(--obd-ink); }
+.obd-detail-table > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); padding: .95em 0; border-bottom: 1px solid var(--obd-line); font-size: .95em; }
+.obd-detail-table dt { font-weight: 700; }
+.obd-detail-table dd { margin: 0; }
+.obd-detail-table a { color: var(--obd-rust); }
+.obd-history { margin-top: 24px; }
+.obd-history h3 { font-size: 16px; border-bottom: 1px solid var(--obd-ink); padding-bottom: 8px; }
+.obd-history > div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px solid var(--obd-line); padding: 10px 0; }
+.obd-round-list { display: grid; gap: 1.2em; }
+.obd-round-card { border: 1px solid var(--obd-ink); padding: 1.45em 1.6em; min-height: 8.9em; display: flex; justify-content: space-between; align-items: center; gap: 1em; }
+.obd-round-card h2 { font-size: clamp(1.2rem, 1.76vw, 2.15rem); }
+.obd-round-card p { color: var(--obd-muted); margin: 5px 0 10px; }
+.obd-round-card .obd-status--WAITING_PICKUP { background: var(--obd-green); }
+.obd-round-final { color: var(--obd-green); font-size: .94em; }
+.obd-button { border: 1px solid var(--obd-ink); background: var(--obd-ink); color: #fffaf0; padding: .72em 1.4em; font-weight: 700; white-space: nowrap; }
+.obd-button:hover:not(:disabled) { background: #473125; }
+.obd-qr-copy .obd-button { margin-top: 8px; padding: 8px 14px; font-size: 13px; }
+.obd-round-help { margin-top: 14px !important; }
+.obd-preview-note { color: var(--obd-muted); font-size: 12px; margin: -14px 0 12px !important; }
+.obd-verify-section { margin-top: 2.65em; scroll-margin-top: 1rem; }
+.obd-verify-section .obd-title-line { margin-bottom: 1.4em; }
+.obd-verify-section .obd-title-line h2 { font-size: clamp(1.55rem, 2vw, 2.5rem); }
+.obd-verify-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7em; }
+.obd-verify-columns label { display: block; font-weight: 700; margin-bottom: 7px; }
+.obd-token-input { display: flex; gap: 8px; }
+.obd-token-input input { min-width: 0; flex: 1; color: var(--obd-ink); border: 1px solid var(--obd-ink); background: transparent; padding: .72em .85em; border-radius: 0; }
+.obd-verify-columns form > p { margin-top: 10px; }
+.obd-verify-result { border: 1px solid var(--obd-ink); min-height: clamp(10rem, 13.9vw, 16.7rem); padding: 1.35em; color: var(--obd-muted); overflow-wrap: anywhere; }
+.obd-error { color: #9f2b1d; border: 1px solid #9f2b1d; padding: 12px; margin: 0 0 16px !important; }
+.obd-empty { padding: 22px 12px; color: var(--obd-muted); }
+/* 고객 주문 취소 버튼 */
+.obd-cancel-button {
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+.obd-cancel-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 관리자 개별 주문 관리 */
+
+.obd-order-management {
+    margin-bottom: 28px;
+    padding: 24px;
+    border: 1px solid #d8cfc3;
+    border-radius: 8px;
+}
+
+.obd-admin-order-detail {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #d8cfc3;
+    border-radius: 6px;
+}
+
+.obd-admin-order-detail h3 {
+    margin: 0 0 16px;
+    overflow-wrap: anywhere;
+}
+
+.obd-admin-order-info {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.obd-admin-order-info > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.obd-admin-order-info dt {
+    color: #776b60;
+    font-size: 14px;
+}
+
+.obd-admin-order-info dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.obd-admin-order-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #d8cfc3;
+}
+
+.obd-part-d .obd-admin-order-error {
+    margin-top: 12px;
+    padding: 12px;
+    color: #a52828;
+    background-color: #fbeceb;
+    border-radius: 4px;
+}
+
+.obd-part-d .obd-admin-order-notice {
+    margin-top: 12px;
+    padding: 12px;
+    color: #286239;
+    background-color: #edf5ee;
+    border-radius: 4px;
+}
+
+.obd-order-management .obd-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+  .obd-order-page, .obd-admin-page { padding: 28px 20px 50px; }
+  .obd-order-columns, .obd-verify-columns { grid-template-columns: 1fr; }
+  .obd-round-card { align-items: flex-start; flex-direction: column; }
+  .obd-qr-panel { gap: 12px; padding: 15px; }
+}
+@media (max-width: 400px) {
+  .obd-qr-panel { grid-template-columns: 1fr; }
+  .obd-qr-image { max-width: 180px; }
+  .obd-steps li { font-size: 10px; }
+  .obd-detail-table > div { grid-template-columns: 80px minmax(0, 1fr); }
+}
+
+/* =========================================
+   관리자 배송 페이지 UI 개선
+   ========================================= */
+
+/* 1. 최상위 페이지 제목 */
+.obd-admin-page > .obd-title-line h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* 2. 영역별 제목 크기 통일 */
+.obd-admin-page .obd-order-management .obd-title-line h2,
+.obd-admin-page .obd-round-list .obd-title-line h2,
+.obd-admin-page .obd-verify-section .obd-title-line h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* 3. 영문 보조 제목 통일 */
+.obd-admin-page .obd-title-line h1 span,
+.obd-admin-page .obd-title-line h2 span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    margin-left: 12px;
+}
+
+/* 4. 제목 정렬 및 여백 통일 */
+.obd-admin-page .obd-title-line {
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+/* 5. 영역별 컨테이너 디자인 통일 */
+.obd-admin-page .obd-order-management,
+.obd-admin-page .obd-round-list,
+.obd-admin-page .obd-verify-section {
+    padding: 24px;
+    border: 1px solid var(--obd-line);
+    border-radius: 8px;
+}
+
+/* 6. 영역 간 간격 통일 */
+.obd-admin-page .obd-order-management {
+    margin-bottom: 24px;
+}
+
+.obd-admin-page .obd-verify-section {
+    margin-top: 24px;
+}
+
+/* 7. 카드 내부 제목 크기 통일 */
+.obd-admin-page .obd-round-card h2,
+.obd-admin-page .obd-admin-order-detail h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 8. 배송 회차 카드 디자인 */
+.obd-admin-page .obd-round-card {
+    padding: 20px;
+    min-height: 120px;
+    border: 1px solid var(--obd-line);
+    border-radius: 6px;
+}
+
+/* 9. 배송 회차 목록 간격 */
+.obd-admin-page .obd-round-list {
+    gap: 12px;
+}
+
+.obd-admin-page .obd-round-list > .obd-title-line {
+    margin-bottom: 8px;
+}
+
+/* 10. 상태 변경 불가 문구 */
+.obd-admin-page .obd-round-final {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--obd-muted);
+}
+
+/* 11. 모바일 화면 대응 */
+@media (max-width: 800px) {
+    .obd-admin-page > .obd-title-line h1 {
+        font-size: 26px;
+    }
+
+    .obd-admin-page .obd-order-management .obd-title-line h2,
+    .obd-admin-page .obd-round-list .obd-title-line h2,
+    .obd-admin-page .obd-verify-section .obd-title-line h2 {
+        font-size: 20px;
+    }
+
+    .obd-admin-page .obd-order-management,
+    .obd-admin-page .obd-round-list,
+    .obd-admin-page .obd-verify-section {
+        padding: 16px;
+    }
+}
+
+/* 관리자 QR 카메라 스캔 */
+.obd-admin-page .obd-qr-scanner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.obd-admin-page .obd-qr-scanner video {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: #111827;
+    border-radius: 8px;
+}
+
+.obd-admin-page .obd-qr-scanner video,
+.obd-admin-page .obd-qr-scanner p {
+    flex-basis: 100%;
+}
+
+/* 관리자 QR 수령 상세 결과 */
+.obd-pickup-success {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.obd-pickup-result-caption {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* 상품명 및 수량 */
+.obd-pickup-product,
+.obd-pickup-quantity {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background-color: #edf6ef;
+    border: 1px solid #d4e5d8;
+    border-radius: 6px;
+}
+
+.obd-pickup-product span,
+.obd-pickup-quantity span {
+    font-size: 13px;
+    color: #45634d;
+}
+
+.obd-pickup-product strong {
+    font-size: 24px;
+    color: #234c30;
+    overflow-wrap: anywhere;
+}
+
+.obd-pickup-quantity strong {
+    font-size: 32px;
+    font-weight: 700;
+    color: #234c30;
+}
+
+/* 상세 정보 */
+.obd-pickup-detail {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    margin: 0;
+    border: 1px solid #dedbd4;
+    font-size: 13px;
+}
+
+.obd-pickup-detail dt {
+    font-weight: 600;
+    color: #666;
+}
+
+.obd-pickup-detail dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 관리자 QR 누적 수령 건수 */
+.obd-pickup-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+
+    background-color: #edf6ef;
+    border: 1px solid #d4e5d8;
+    border-radius: 8px;
+}
+
+.obd-pickup-counter-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #45634d;
+}
+
+.obd-pickup-counter-value {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--obd-green);
+}
+
+.obd-pickup-counter-value strong {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.obd-pickup-counter-value span {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.obd-pickup-counter-description {
+    font-size: 12px;
+    color: var(--obd-muted);
+    text-align: center;
+}
+
+/* 관리자 QR 수령 모드 선택 */
+.obd-pickup-mode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px;
+    margin: 0 0 20px;
+    border: 1px solid var(--obd-line);
+    border-radius: 6px;
+}
+
+.obd-pickup-mode legend {
+    padding: 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.obd-pickup-mode label {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    width: auto;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.obd-pickup-mode input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--obd-green);
+}
+
+.obd-pickup-mode p {
+    flex-basis: 100%;
+}
+
+.obd-pickup-mode:disabled {
+    opacity: 0.6;
+}
+
+/* 중요 오류 발생 시 수령 작업 제한 안내 */
+.obd-pickup-recovery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+
+    background-color: #fff4e5;
+    border: 1px solid #e6c58f;
+    border-left: 4px solid #b7791f;
+    border-radius: 6px;
+
+    color: #78501a;
+}
+
+.obd-pickup-recovery strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.obd-pickup-recovery p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
